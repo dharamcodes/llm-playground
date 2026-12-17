@@ -1,0 +1,31 @@
+meta {
+  name: 08 - Upload PDF Resume (202 Accepted)
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample-resume.pdf)
+  targetRole: Staff Backend Engineer
+  jobDescription: Java 27, Spring Boot 4, MongoDB, Kafka, Redis, distributed systems
+}
+
+tests {
+  test("returns 202 Accepted for valid PDF upload", function () {
+    expect(res.status).to.equal(202);
+    expect(res.body.resumeId).to.be.a("string").and.not.be.empty;
+    expect(res.body.fileName).to.equal("sample-resume.pdf");
+    expect(res.body.state).to.be.oneOf(["PENDING", "ANALYSING", "SUCCESS"]);
+    expect(res.body.userId).to.equal(bru.getEnvVar("userId"));
+  });
+}

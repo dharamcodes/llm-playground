@@ -1,0 +1,56 @@
+app:
+  mongo:
+    indexes:
+      - collection: resume_jobs
+        name: uniq_resume_id
+        unique: true
+        keys:
+          resumeId: ASC
+      - collection: resume_jobs
+        name: idx_user_hash_created
+        unique: false
+        keys:
+          userId: ASC
+          contentSha256: ASC
+          createdAt: DESC
+      - collection: resume_jobs
+        name: idx_user_created
+        unique: false
+        keys:
+          userId: ASC
+          createdAt: DESC
+      - collection: resume_jobs
+        name: idx_status_created
+        unique: false
+        keys:
+          status: ASC
+          createdAt: ASC
+      - collection: base32_seq
+        name: uniq_seq_collection
+        unique: true
+        keys:
+          collectionName: ASC
+      - collection: rag_annotations
+        name: uniq_annotation_id
+        unique: true
+        keys:
+          annotationId: ASC
+      - collection: rag_annotations
+        name: uniq_annotation_sha_tier
+        unique: true
+        keys:
+          contentSha256: ASC
+          tier: ASC
+      - collection: rag_annotations
+        name: idx_tier_role_verified_created
+        unique: false
+        keys:
+          tier: ASC
+          roleFamily: ASC
+          verified: ASC
+          createdAt: DESC
+      - collection: user_rag_profiles
+        name: uniq_rag_profile_user
+        unique: true
+        keys:
+          userId: ASC

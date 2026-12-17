@@ -1,0 +1,33 @@
+meta {
+  name: Create RAG Annotation
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/rag/annotations
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "IMPACT_XYZ",
+    "roleFamily": "STAFF_ENGINEER",
+    "snippetText": "Re-architected order ledger on Java 27 and Kafka serving 2,200 TPS at 99.99% SLA, cutting p99 from 700ms to 95ms.",
+    "idealRewrite": "",
+    "calibratedScore": 95,
+    "slopPercentage": 4,
+    "rationale": "Strong concrete throughput, SLA, and latency quantification."
+  }
+}
+
+docs {
+  Adds a human-verified TOP_CLASS or POOR_ANTI_PATTERN exemplar into MongoDB and ChromaDB (PII is automatically redacted).
+}

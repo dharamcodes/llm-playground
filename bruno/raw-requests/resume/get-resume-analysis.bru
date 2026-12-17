@@ -1,0 +1,20 @@
+meta {
+  name: Get Resume Analysis
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes/{{resumeId}}/analysis
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+docs {
+  Retrieves the live pipeline stage progress or completed deep analysis scorecard for the given resumeId.
+  Requires the same X-User-Id header that submitted the resume; other users receive 403 (E0005).
+}

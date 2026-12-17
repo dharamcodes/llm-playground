@@ -36,5 +36,7 @@ out/
 ### VS Code ###
 .vscode/
 
-# environment files
+# environment & local CLI config files
 secrets.env
+secret.env
+cli/.resume-cli-config.json

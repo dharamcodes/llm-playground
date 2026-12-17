@@ -1,0 +1,15 @@
+meta {
+  name: CLI - List User Resumes
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes?page={{page}}&size={{size}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}

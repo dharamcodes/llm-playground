@@ -1,0 +1,21 @@
+meta {
+  name: CLI - Submit Resume
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file({{resumeFile}})
+  targetRole: {{targetRole}}
+  jobDescription: {{jobDescription}}
+}

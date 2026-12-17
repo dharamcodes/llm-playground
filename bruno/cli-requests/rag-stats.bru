@@ -1,0 +1,15 @@
+meta {
+  name: CLI - RAG Stats
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/rag/stats
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}

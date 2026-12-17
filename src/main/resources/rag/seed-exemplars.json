@@ -1,0 +1,142 @@
+[
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "IMPACT_XYZ",
+    "roleFamily": "STAFF_ENGINEER",
+    "snippetText": "Architected multi-region Kafka + Redis read-through cache for checkout APIs serving 3.2M daily users, cutting p99 latency from 840ms to 115ms and saving $420k/year in database compute.",
+    "idealRewrite": "",
+    "calibratedScore": 96,
+    "slopPercentage": 4,
+    "rationale": "Textbook Google XYZ formula combining concrete architecture (Kafka + Redis), scale (3.2M users), latency delta (840ms -> 115ms), and dollar impact ($420k/yr)."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "TECHNICAL_CREDIBILITY",
+    "roleFamily": "STAFF_ENGINEER",
+    "snippetText": "Led zero-downtime migration from monolithic PostgreSQL to sharded MongoDB + Debezium CDC event bus across 14 microservices; authored 6 RFCs resolving dual-write idempotency and out-of-order replay.",
+    "idealRewrite": "",
+    "calibratedScore": 95,
+    "slopPercentage": 5,
+    "rationale": "Demonstrates staff-level design trade-offs (dual-write idempotency, CDC replay ordering) and cross-team RFC ownership rather than superficial buzzwords."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "HR_SIX_SECOND_SCAN",
+    "roleFamily": "BACKEND",
+    "snippetText": "Staff Backend Engineer (9 yrs) | Java 27, Spring Boot, Kafka, AWS. Scaled payment ledger to 1,800 TPS at 99.99% availability and mentored 12 engineers across 3 squads.",
+    "idealRewrite": "",
+    "calibratedScore": 94,
+    "slopPercentage": 6,
+    "rationale": "Delivers title, tenure, core stack, peak scale, SLA, and leadership scope within the first 2 seconds of an HR scan."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "ATS",
+    "roleFamily": "BACKEND",
+    "snippetText": "Single-column chronological resume with standard headings (Summary, Experience, Technical Skills, Education), plain-text email/phone/GitHub header, and Skills grouped by Languages, Frameworks, Data Stores, and Cloud.",
+    "idealRewrite": "",
+    "calibratedScore": 95,
+    "slopPercentage": 5,
+    "rationale": "Zero parsing friction for ATS extractors with clean keyword taxonomy aligned to backend job descriptions."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "SKILL_TRACEABILITY",
+    "roleFamily": "BACKEND",
+    "snippetText": "Skills: Java, Spring Boot, Kafka, PostgreSQL, Terraform. Experience bullets explicitly cite Java 21 virtual-thread consumers, Kafka exactly-once transactions, PostgreSQL partial indexes, and Terraform EKS modules.",
+    "idealRewrite": "",
+    "calibratedScore": 93,
+    "slopPercentage": 5,
+    "rationale": "100% of listed core skills are evidenced by concrete production work bullets."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "HIRING_MANAGER_SIX_SECOND_SCAN",
+    "roleFamily": "DEVOPS_SRE",
+    "snippetText": "Reduced Kubernetes cluster cold-start autoscaling from 4m to 38s via Karpenter + pre-warmed container snapshots, cutting monthly AWS EC2 spend by 31% ($180k/yr) while holding 99.98% SLO.",
+    "idealRewrite": "",
+    "calibratedScore": 94,
+    "slopPercentage": 4,
+    "rationale": "Immediately signals deep infrastructure ownership, specific tooling choice (Karpenter), latency reduction, cost savings, and reliability guardrails."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "IMPACT_XYZ",
+    "roleFamily": "FRONTEND",
+    "snippetText": "Re-architected React checkout bundle with route-level code splitting and memoized state selectors, improving LCP from 3.9s to 1.4s and lifting mobile conversion rate by 4.6%.",
+    "idealRewrite": "",
+    "calibratedScore": 93,
+    "slopPercentage": 6,
+    "rationale": "Directly connects frontend engineering optimization (LCP 3.9s -> 1.4s) to measurable business conversion lift (+4.6%)."
+  },
+  {
+    "tier": "TOP_CLASS",
+    "criterion": "IMPACT_XYZ",
+    "roleFamily": "DATA_ML",
+    "snippetText": "Deployed hybrid BM25 + dense vector retrieval pipeline over 12M support tickets using ChromaDB and quantized MiniLM embeddings, improving Recall@5 from 68% to 91% at 42ms p95 latency.",
+    "idealRewrite": "",
+    "calibratedScore": 95,
+    "slopPercentage": 5,
+    "rationale": "Concrete dataset scale, retrieval architecture, offline quality metric (Recall@5), and online latency SLA."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "AI_SLOP",
+    "roleFamily": "GENERAL",
+    "snippetText": "Results-driven, passionate visionary who seamlessly spearheaded transformative cutting-edge paradigms and synergized holistic solutions in a fast-paced dynamic environment.",
+    "idealRewrite": "Built event-driven order fulfillment service in Java and Kafka processing 450k orders/day with 99.97% SLA, cutting fulfillment failures by 38%.",
+    "calibratedScore": 18,
+    "slopPercentage": 92,
+    "rationale": "Classic LLM-generated buzzword soup with zero owned systems, zero technical nouns, and zero measurable outcomes."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "IMPACT_XYZ",
+    "roleFamily": "BACKEND",
+    "snippetText": "Responsible for developing backend APIs, working on database performance improvements, fixing bugs, and collaborating with cross-functional teams on various projects.",
+    "idealRewrite": "Optimized 8 high-traffic PostgreSQL queries via composite covering indexes, cutting checkout API p95 latency from 620ms to 95ms across 1.2M daily requests.",
+    "calibratedScore": 32,
+    "slopPercentage": 58,
+    "rationale": "Reads like a generic job description duty list with zero quantification, zero system specificity, and passive phrasing ('Responsible for')."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "SKILL_TRACEABILITY",
+    "roleFamily": "STAFF_ENGINEER",
+    "snippetText": "Skills: Java, Rust, Go, C++, Kubernetes, Terraform, Spark, Flink, GraphQL, gRPC, Solidity, PyTorch, LangChain — yet Experience bullets only describe CRUD Spring REST controllers.",
+    "idealRewrite": "Trim unverified buzzwords from Skills and keep only technologies backed by concrete Experience or Project bullets.",
+    "calibratedScore": 35,
+    "slopPercentage": 45,
+    "rationale": "Keyword stuffing destroys hiring manager trust; >60% of listed skills have zero evidence in experience."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "RESUME_STRUCTURE",
+    "roleFamily": "GENERAL",
+    "snippetText": "Two-column Canva graphic resume using skill progress bars (Java 90%), embedded icons for email/phone, and no reverse-chronological dates or section headings.",
+    "idealRewrite": "Use a single-column text-first layout with plain-text contact header, standard headings (Summary, Experience, Skills, Education), and explicit month/year dates.",
+    "calibratedScore": 28,
+    "slopPercentage": 35,
+    "rationale": "Multi-column visual templates scramble ATS extraction order and subjective skill bars waste prime 6-second scan real estate."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "TEXT_STRUCTURE",
+    "roleFamily": "BACKEND",
+    "snippetText": "Wall-of-text 7-line paragraph per role mixing present and past tense with no bullet points, no bold anchors, and buried impact metrics at the end of sentence five.",
+    "idealRewrite": "Break each role into 3-5 crisp 1-2 line bullets leading with strong past-tense action verbs and front-loaded metrics.",
+    "calibratedScore": 36,
+    "slopPercentage": 40,
+    "rationale": "Dense prose fails the 6-second HR and Hiring Manager skim test completely."
+  },
+  {
+    "tier": "POOR_ANTI_PATTERN",
+    "criterion": "TECHNICAL_CREDIBILITY",
+    "roleFamily": "STAFF_ENGINEER",
+    "snippetText": "Led architecture of scalable cloud-native microservices using best practices to enhance scalability and improve reliability across the organization.",
+    "idealRewrite": "Decomposed billing monolith into 5 bounded-context Spring Boot services using Saga orchestration over Kafka, reducing deployment lead time from 2 weeks to 20 minutes and eliminating cross-service deadlocks.",
+    "calibratedScore": 34,
+    "slopPercentage": 68,
+    "rationale": "Claims senior/staff scope ('led architecture', 'scalable') without naming a single concrete design decision, bottleneck, protocol, or measurable reliability gain."
+  }
+]

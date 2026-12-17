@@ -1,0 +1,15 @@
+meta {
+  name: CLI - Show Resume Analysis
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes/{{resumeId}}/analysis
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}

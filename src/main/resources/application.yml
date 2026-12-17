@@ -1,0 +1,98 @@
+spring:
+  application:
+    name: llm-playground
+  profiles:
+    active: google
+  threads:
+    virtual:
+      enabled: true
+  config:
+    import:
+      - optional:file:./secrets.env[.properties]
+      - classpath:config/index-config.yml
+      - classpath:config/springdoc-config.yml
+  mongodb:
+    uri: ${MONGODB_URI:mongodb://localhost:27017/llm_playground}
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 12MB
+  ai:
+    chat:
+      client:
+        enabled: false
+    model:
+      chat: none
+      embedding: none
+      embedding.text: none
+      embedding.multimodal: none
+      image: none
+      audio:
+        speech: none
+        transcription: none
+      moderation: none
+      decision: none
+    mcp:
+      client:
+        enabled: false
+      server:
+        enabled: true
+        name: resume-mcp-coordinator
+        version: 1.0.0
+        protocol: streamable
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
+
+app:
+  upload:
+    max-size-bytes: 5242880
+    max-pages: 15
+    max-extracted-chars: 40000
+    allowed-formats:
+      - PDF
+      - DOCX
+      - TXT
+  pipeline:
+    max-concurrent-jobs: 16
+    idempotent-reuse-enabled: true
+    recovery-on-startup-enabled: true
+  mcp:
+    remote-enabled: ${MCP_REMOTE_ENABLED:false}
+    coordinator-base-url: ${MCP_COORDINATOR_URL:http://localhost:8090}
+  ai:
+    extraction:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      model: ${OLLAMA_EXTRACTION_MODEL:gemma3:270m}
+      temperature: 0.1
+    analysis:
+      provider: google-genai
+      google-api-key: ${GOOGLE_API_KEY:}
+      google-model: ${GEMINI_ANALYSIS_MODEL:gemini-3.5-flash-lite}
+      openai-api-key: ${OPENAI_API_KEY:}
+      openai-model: ${OPENAI_ANALYSIS_MODEL:gpt-5-mini}
+      temperature: 0.2
+  rag:
+    enabled: ${RAG_ENABLED:true}
+    seed-on-startup: true
+    auto-harvest-enabled: true
+    max-auto-harvested-per-role-tier: 50
+    chroma:
+      base-url: ${CHROMA_BASE_URL:http://127.0.0.1:8000}
+      global-collection: resume_exemplars_global
+      user-collection: resume_personalization_user
+      timeout-seconds: 10
+    embedding:
+      provider: ${RAG_EMBEDDING_PROVIDER:in-process}
+      ollama-base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      ollama-model: ${RAG_OLLAMA_EMBEDDING_MODEL:nomic-embed-text}
+    retrieval:
+      top-k-good: 3
+      top-k-poor: 3
+      top-k-user: 2
+      min-score: 0.55
+      max-context-chars: 4500

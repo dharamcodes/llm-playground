@@ -1,0 +1,29 @@
+meta {
+  name: 02 - Upload Identical Resume Idempotent Reuse
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample-resume.txt)
+  targetRole: Senior Backend Engineer
+  jobDescription: Java 27, Spring Boot, Kafka, MongoDB, AWS distributed systems
+}
+
+tests {
+  test("returns 202 with idempotentReuse=true and identical resumeId", function () {
+    expect(res.status).to.equal(202);
+    expect(res.body.idempotentReuse).to.equal(true);
+    expect(res.body.resumeId).to.equal(bru.getVar("resumeId"));
+  });
+}

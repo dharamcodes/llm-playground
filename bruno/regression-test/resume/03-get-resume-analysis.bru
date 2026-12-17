@@ -1,0 +1,40 @@
+meta {
+  name: 03 - Get Resume Analysis
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes/{{resumeId}}/analysis
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+tests {
+  test("returns 200 with step progress and full analysis once COMPLETED", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.resumeId).to.equal(bru.getVar("resumeId"));
+    expect(res.body.userId).to.equal(bru.getEnvVar("userId"));
+    expect(res.body.state).to.be.oneOf(["PENDING", "ANALYSING", "SUCCESS", "ERRORED"]);
+    expect(res.body.progress).to.be.an("object");
+    expect(res.body.progress.totalSteps).to.equal(4);
+    expect(res.body.progress.steps).to.be.an("array").with.lengthOf(4);
+    expect(res.body.stageAudits).to.be.an("array");
+    if (res.body.state === "SUCCESS") {
+      expect(res.body.progress.percentComplete).to.equal(100);
+      expect(res.body.overallScore).to.be.within(0, 100);
+      expect(res.body.optimizationAreas).to.be.an("array");
+      expect(res.body.atsScore.suggestion).to.be.a("string").and.not.be.empty;
+      expect(res.body.aiSlop.suggestion).to.be.a("string").and.not.be.empty;
+      expect(res.body.hrSixSecondScan.suggestion).to.be.a("string").and.not.be.empty;
+      expect(res.body.hiringManagerSixSecondScan.suggestion).to.be.a("string").and.not.be.empty;
+    } else {
+      expect(res.body.atsScore).to.be.undefined;
+      expect(res.body.overallScore).to.be.undefined;
+    }
+  });
+}

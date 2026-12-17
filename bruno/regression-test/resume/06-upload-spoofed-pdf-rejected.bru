@@ -1,0 +1,27 @@
+meta {
+  name: 06 - Upload Spoofed PDF Rejected (415)
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/spoofed-resume.pdf)
+}
+
+tests {
+  test("returns 415 Unsupported Media Type with canonical E0043", function () {
+    expect(res.status).to.equal(415);
+    expect(res.body.errorCode).to.equal("E0043");
+    expect(res.body.message).to.equal("Uploaded resume file failed magic-byte signature verification for PDF, DOCX, or TXT");
+  });
+}

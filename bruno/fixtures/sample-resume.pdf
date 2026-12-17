@@ -1,0 +1,48 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 716 >>
+stream
+BT
+/F1 11 Tf
+50 740 Td
+16 TL
+(Jane Doe - Senior Backend Engineer) Tj
+T* (jane.doe@example.com | +1 555 010 1234 | linkedin.com/in/janedoe) Tj
+T* (Summary) Tj
+T* (Backend engineer with 7 years building high-throughput Java and Spring Boot services.) Tj
+T* (Experience) Tj
+T* (Acme Payments - Senior Backend Engineer \(2021 - Present\)) Tj
+T* (- Reduced p99 checkout latency from 850ms to 140ms using Redis caching for 3M daily requests) Tj
+T* (- Led migration of 12 services to Spring Boot on Kubernetes, cutting deploy time by 70%) Tj
+T* (Skills) Tj
+T* (Java, Spring Boot, Kafka, Redis, MongoDB, PostgreSQL, Docker, Kubernetes, AWS) Tj
+T* (Education) Tj
+T* (B.Tech Computer Science - State University \(2018\)) Tj
+ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000001008 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+1078
+%%EOF

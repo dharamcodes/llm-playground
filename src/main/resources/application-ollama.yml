@@ -1,0 +1,9 @@
+app:
+  ai:
+    extraction:
+      base-url: ${OLLAMA_BASE_URL:http://127.0.0.1:11434}
+      model: ${OLLAMA_EXTRACTION_MODEL:gemma3:270m}
+      temperature: 0.1
+    analysis:
+      provider: ollama
+      temperature: 0.2

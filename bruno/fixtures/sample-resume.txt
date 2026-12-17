@@ -1,0 +1,22 @@
+Jane Doe
+Senior Backend Engineer
+jane.doe@example.com | +1 555 010 1234 | linkedin.com/in/janedoe
+
+Summary
+Backend engineer with 7 years building high-throughput Java services on AWS.
+
+Experience
+Acme Payments - Senior Backend Engineer (2021 - Present)
+- Reduced p99 checkout latency from 850ms to 140ms by introducing Redis read-through caching for 3M daily requests
+- Led migration of 12 services from a monolith to Spring Boot microservices on Kubernetes, cutting deploy time by 70%
+- Responsible for various projects in a fast-paced environment
+
+Globex - Software Engineer (2018 - 2021)
+- Built a Kafka event pipeline processing 40k events per second with exactly-once semantics
+- Worked on improving performance of reporting queries
+
+Skills
+Java, Spring Boot, Kafka, Redis, MongoDB, PostgreSQL, Docker, Kubernetes, AWS, Terraform
+
+Education
+B.Tech Computer Science - State University (2018)

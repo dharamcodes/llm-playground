@@ -1,0 +1,23 @@
+meta {
+  name: 04 - Get Resume Analysis Cross-User Forbidden (403)
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes/{{resumeId}}/analysis
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{otherUserId}}
+}
+
+tests {
+  test("returns 403 Forbidden with canonical E0005", function () {
+    expect(res.status).to.equal(403);
+    expect(res.body.errorCode).to.equal("E0005");
+    expect(res.body.message).to.equal("Access denied for the requested resume analysis job");
+  });
+}

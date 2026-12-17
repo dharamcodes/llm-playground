@@ -1,0 +1,101 @@
+name: llm-playground
+
+services:
+  mongodb:
+    image: mongo:7.0
+    container_name: llm-playground-mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  chromadb:
+    image: chromadb/chroma:1.1.0
+    container_name: llm-playground-chroma
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+    ports:
+      - "8000:8000"
+    volumes:
+      - chroma-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8000 && printf \"GET /api/v2/heartbeat HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n\" >&3 && grep -q nanosecond <&3'"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  # Local MCP coordinator: same image running the `mcp-server` profile, exposing the
+  # parse_document_structure / compute_ai_slop_signals / checkpoint_agent_stage tools over
+  # streamable HTTP at http://localhost:8090/mcp.
+  mcp-coordinator:
+    image: llm-playground:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: llm-playground-mcp
+    environment:
+      SPRING_PROFILES_ACTIVE: mcp-server
+      MONGODB_URI: mongodb://mongodb:27017/llm_playground
+      APP_PIPELINE_RECOVERY_ON_STARTUP_ENABLED: "false"
+      APP_RAG_ENABLED: "false"
+    ports:
+      - "8090:8090"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+
+  app:
+    image: llm-playground:latest
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: llm-playground-app
+    profiles: ["app"]
+    env_file:
+      - path: ../secrets.env
+        required: false
+      - path: ../secret.env
+        required: false
+    environment:
+      SPRING_PROFILES_ACTIVE: ${AI_PROFILE:-google}
+      MONGODB_URI: mongodb://mongodb:27017/llm_playground
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434}
+      OLLAMA_EXTRACTION_MODEL: ${OLLAMA_EXTRACTION_MODEL:-gemma3:270m}
+      GEMINI_ANALYSIS_MODEL: ${GEMINI_ANALYSIS_MODEL:-gemini-3.5-flash-lite}
+      OPENAI_ANALYSIS_MODEL: ${OPENAI_ANALYSIS_MODEL:-gpt-5-mini}
+      GOOGLE_API_KEY: ${GOOGLE_API_KEY:-}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      MCP_COORDINATOR_URL: http://mcp-coordinator:8090
+      CHROMA_BASE_URL: http://chromadb:8000
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "8080:8080"
+    depends_on:
+      mongodb:
+        condition: service_healthy
+      chromadb:
+        condition: service_healthy
+      mcp-coordinator:
+        condition: service_started
+
+  # Optional containerized Ollama (default is the host's native Ollama for Apple Silicon GPU access).
+  ollama:
+    image: ollama/ollama:latest
+    container_name: llm-playground-ollama
+    profiles: ["ollama"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama-models:/root/.ollama
+
+volumes:
+  mongo-data:
+  chroma-data:
+  ollama-models:

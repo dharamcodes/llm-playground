@@ -1,0 +1,19 @@
+meta {
+  name: Get RAG Stats
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/api/v1/rag/stats
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+docs {
+  Returns RAG knowledge-base counts (TOP_CLASS, POOR_ANTI_PATTERN, verified, auto-harvested, user profiles) and ChromaDB V2 health.
+}

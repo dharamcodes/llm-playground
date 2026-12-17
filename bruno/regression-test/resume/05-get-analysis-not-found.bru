@@ -1,0 +1,23 @@
+meta {
+  name: 05 - Get Resume Analysis Not Found (404)
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes/RES-ZZZZZZZZ/analysis
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+tests {
+  test("returns 404 Not Found with canonical E0004", function () {
+    expect(res.status).to.equal(404);
+    expect(res.body.errorCode).to.equal("E0004");
+    expect(res.body.message).to.equal("Requested resume analysis job was not found");
+  });
+}

@@ -1,0 +1,7 @@
+app:
+  ai:
+    analysis:
+      provider: openai
+      openai-api-key: ${OPENAI_API_KEY:}
+      openai-model: ${OPENAI_ANALYSIS_MODEL:gpt-5-mini}
+      temperature: 0.2

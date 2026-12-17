@@ -1,0 +1,20 @@
+meta {
+  name: List Resumes
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/api/v1/resumes?page=0&size=20
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+docs {
+  Lists all resumes submitted by X-User-Id (newest first) with root state (PENDING, ANALYSING, SUCCESS, ERRORED),
+  stage status, progress percentage, and final score/verdict once completed.
+}

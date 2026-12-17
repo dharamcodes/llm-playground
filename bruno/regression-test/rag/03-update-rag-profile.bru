@@ -1,0 +1,34 @@
+meta {
+  name: 03 - Get and Update User RAG Personalization Profile
+  type: http
+  seq: 3
+}
+
+put {
+  url: {{baseUrl}}/api/v1/rag/profile
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "preferredRoleFamily": "STAFF_ENGINEER",
+    "targetSeniority": "STAFF",
+    "strictnessBias": 2
+  }
+}
+
+tests {
+  test("returns 200 with updated personalization profile", function () {
+    expect(res.status).to.equal(200);
+    expect(res.body.userId).to.equal(bru.getEnvVar("userId"));
+    expect(res.body.preferredRoleFamily).to.equal("STAFF_ENGINEER");
+    expect(res.body.targetSeniority).to.equal("STAFF");
+    expect(res.body.strictnessBias).to.equal(2);
+  });
+}

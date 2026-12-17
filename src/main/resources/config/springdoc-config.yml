@@ -1,0 +1,14 @@
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    disable-swagger-default-url: true
+    urls:
+      - name: Unified Resume Platform API
+        url: /api-docs/openapi.json
+      - name: Resume Deep-Analysis API
+        url: /api-docs/resume-api.json
+      - name: Self-Improving RAG & Personalization API
+        url: /api-docs/rag-api.json

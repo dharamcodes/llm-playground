@@ -1,0 +1,31 @@
+meta {
+  name: Upload Resume
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample-resume.pdf)
+  targetRole: Staff Backend Engineer
+  jobDescription: Java 27, Spring Boot 4, MongoDB, Spring AI, distributed systems
+}
+
+docs {
+  Uploads a PDF, DOCX, or TXT resume (max 5 MB) for asynchronous 3-agent deep analysis:
+  1. Agent 1 (Local Ollama): Developer Resume Submission & Extraction
+  2. Agent 2 (Google Gemini): HR Screening (ATS score, AI slop %, HR 6-second scan, resume & text structure)
+  3. Agent 3 (Google Gemini): Hiring Manager Technical Screening (HM 6-second scan, XYZ impact, technical credibility, skill traceability)
+  4. Stage 3: Deterministic Result & Optimization Synthesizer
+
+  Returns 202 Accepted with Location header pointing to GET /api/v1/resumes/{resumeId}/analysis.
+}

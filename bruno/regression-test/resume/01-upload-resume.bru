@@ -1,0 +1,46 @@
+meta {
+  name: 01 - Upload Resume (202 Accepted)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+headers {
+  X-User-Id: {{userId}}
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample-resume.txt)
+  targetRole: Senior Backend Engineer
+  jobDescription: Java 27, Spring Boot, Kafka, MongoDB, AWS distributed systems
+}
+
+script:post-response {
+  const config = require('./configuration.js');
+  if (res.body && res.body.resumeId) {
+    config.setShared(bru, 'resumeId', res.body.resumeId);
+  }
+}
+
+tests {
+  test("returns 202 Accepted with resumeId", function () {
+    expect(res.status).to.equal(202);
+    expect(res.body.resumeId).to.be.a("string").and.not.be.empty;
+    expect(res.body.userId).to.equal(bru.getEnvVar("userId"));
+    expect(res.body.fileName).to.equal("sample-resume.txt");
+    expect(res.body.state).to.be.oneOf(["PENDING", "ANALYSING", "SUCCESS"]);
+    expect(res.body.status).to.be.oneOf([
+      "UPLOADED",
+      "EXTRACTING",
+      "ANALYZING_HR",
+      "ANALYZING_HIRING_MANAGER",
+      "SYNTHESIZING",
+      "COMPLETED"
+    ]);
+  });
+}

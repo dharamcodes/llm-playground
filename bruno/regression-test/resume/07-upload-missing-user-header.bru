@@ -1,0 +1,23 @@
+meta {
+  name: 07 - Upload Missing X-User-Id Header (400)
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/api/v1/resumes
+  body: multipartForm
+  auth: none
+}
+
+body:multipart-form {
+  file: @file(fixtures/sample-resume.txt)
+}
+
+tests {
+  test("returns 400 Bad Request with canonical E0040", function () {
+    expect(res.status).to.equal(400);
+    expect(res.body.errorCode).to.equal("E0040");
+    expect(res.body.message).to.equal("Required X-User-Id request header is missing or blank");
+  });
+}
